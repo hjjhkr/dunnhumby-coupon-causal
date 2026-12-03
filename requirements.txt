@@ -11,3 +11,4 @@ pgmpy
 ipykernel
 nbformat
 nbclient
+kagglehub          # downloads the raw data: python scripts/get_data.py

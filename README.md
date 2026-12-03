@@ -24,7 +24,8 @@ Final project for a Causal Modeling course. Using dunnhumby's "The Complete Jour
 | `outputs/figures/`, `outputs/tables/` | Figures and tables written by the notebook |
 | `outputs/results.json` | Every number quoted in the report and the slides |
 | `TEAM_PLAN.md` | How four people split the slides, further research, talk and Q&A |
-| `data/raw/` | The 8 raw CSV files (not in the repository, see below) |
+| `data/raw/` | The 8 raw CSV files (not in the repository; `scripts/get_data.py` fetches them) |
+| `AGENTS.md` | Step-by-step instructions for AI coding assistants: getting the data, rerunning, rules for changes |
 
 ## Method in one paragraph
 
@@ -58,13 +59,22 @@ The data is observational: the retailer sent coupons to its most frequent shoppe
 
 ## Reproducing the results
 
-1. Download the data from [Kaggle](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey) or the [dunnhumby source files page](https://www.dunnhumby.com/source-files/) and put the 8 CSV files in `data/raw/`. The data's terms of use do not allow redistribution, so it is not in this repository.
-2. Create an environment and install the dependencies:
+The raw data (about 800 MB) is not in this repository: two files exceed GitHub's 100 MB limit and dunnhumby's terms do not allow redistribution. A script fetches it into the right place. If you work with an AI coding assistant, point it at [`AGENTS.md`](AGENTS.md), which walks it through the same steps.
+
+1. Create an environment and install the dependencies:
 
    ```powershell
    python -m venv .venv
    .venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
+
+2. Fetch and check the data. This downloads the [Kaggle copy](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey) into `data/raw/` and checks every file's columns and row count:
+
+   ```powershell
+   .venv\Scripts\python.exe scripts\get_data.py
+   ```
+
+   If Kaggle asks for credentials, either save a Kaggle API token as `~/.kaggle/kaggle.json`, or download the zip in a browser (from Kaggle or the [dunnhumby source files page](https://www.dunnhumby.com/source-files/)) and run `scripts\get_data.py --from <path to the zip>`. `--check` only checks what is already there.
 
 3. Open `coupon_causal_analysis.ipynb` and run all cells (about 10 minutes; most of it is the bootstrap and the machine-learning estimators).
 4. Rebuild the web report from the new results:
