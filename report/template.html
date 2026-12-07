@@ -113,7 +113,7 @@ section.panel { background: var(--surface); border: 1px solid var(--line); borde
 .hd { display: flex; flex-direction: column; gap: 8px; }
 .kicker { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
 .hd h2 { font-size: clamp(24px, 3vw, 31px); display: flex; gap: 14px; align-items: flex-start; }
-.n { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); font-family: var(--mono); font-size: 14px; font-weight: 500; flex: none; margin-top: 2px; }
+h2 .n { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); font-family: var(--mono); font-size: 14px; font-weight: 500; flex: none; margin-top: 2px; }
 .prose { display: flex; flex-direction: column; gap: 14px; max-width: 70ch; min-width: 0; }
 .prose p { color: var(--ink); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
@@ -301,7 +301,7 @@ td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space
 /* conclusion band */
 section.panel.deep { background: var(--deep); border-color: transparent; color: var(--on-deep); }
 .deep .kicker { color: var(--on-deep-2); }
-.deep .n { background: var(--on-deep); color: var(--deep); }
+.deep h2 .n { background: var(--on-deep); color: var(--deep); }
 .deep .prose p { color: var(--on-deep); }
 .deep .lead { font-size: 18px; line-height: 1.6; color: var(--on-deep-2); max-width: 72ch; }
 .recs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -380,9 +380,9 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
       </div>
       <div class="figs">
         <div class="fig">
-          <span class="big cu" data-v="k.during_pct" data-f="spct1"></span>
-          <span class="lab">change in weekly spending during a first campaign</span>
-          <span class="sub">95% confidence interval <span data-v="k.during_pct_lo" data-f="spct0"></span> to <span data-v="k.during_pct_hi" data-f="spct0"></span>, which includes zero</span>
+          <span class="big cu" data-v="k.net_pct" data-f="spct1"></span>
+          <span class="lab">change in weekly spending when a first campaign starts, beyond the gap already there before it</span>
+          <span class="sub">95% confidence interval <span data-v="k.net_pct_lo" data-f="spct0"></span> to <span data-v="k.net_pct_hi" data-f="spct0"></span>, which includes zero</span>
         </div>
         <div class="fig">
           <span class="big cu" data-v="k.never_redeemed" data-f="pct0"></span>
@@ -528,7 +528,7 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
     <figure class="chart" id="c-dag"></figure>
     <div class="dagpanel" id="dagpanel" aria-live="polite"></div>
   </div>
-  <p class="callout">We also tested a simpler graph, in which the retailer looks at just one 9-week window. The data reject it: other weeks still help predict who gets a coupon. So the analysis adjusts for the whole pre-campaign history, twelve measures over four periods.</p>
+  <p class="callout">We also tested a simpler graph, in which the retailer looks at just one 9-week window. The data reject it: other weeks still help predict who gets a coupon. So the analysis adjusts for the whole pre-campaign history the data cover: spending, trips and visit frequency in up to four periods.</p>
 </section>
 
 <section class="panel" id="s-design">
@@ -538,36 +538,47 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   </div>
   <div class="tl" role="tablist" aria-label="Timeline of the comparison" id="tl"></div>
   <div class="tldetail" id="tldetail" aria-live="polite"></div>
-  <p class="callout"><b class="h">The check window is the most important part of the design.</b>The comparison assumes that without coupons the two groups would have moved in the same way. That cannot be verified directly. So we leave the last 8 weeks before the campaign out of the weighting and see whether the groups really do move together while nobody has received a coupon yet.</p>
+  <p class="callout"><b class="h">The check window is the most important part of the design.</b>The comparison assumes that without coupons the two groups would have moved in the same way. That cannot be verified directly. So we leave the last 8 weeks before the campaign out of the weighting and see whether the groups really do move together while nobody has received a coupon yet. Whatever gap shows up there is leftover selection, not an effect.</p>
 </section>
 
 <div class="part"><span>Part 3</span><b>The answer</b></div>
 
 <section class="panel" id="s-result">
-  <div class="hd"><p class="kicker">The result</p><h2><span class="n">7</span>The two lines move together, and stay together once the campaign starts</h2></div>
+  <div class="hd"><p class="kicker">The result</p><h2><span class="n">7</span>Recipients were already slightly ahead before the campaign, and no further ahead once it starts</h2></div>
   <div class="grid3">
-    <div class="tile"><span class="lab">Check window (should be zero)</span><span class="val cu" data-v="k.holdout_pct" data-f="spct1"></span><span class="ci"><span data-v="k.holdout_pct_lo" data-f="spct0"></span> to <span data-v="k.holdout_pct_hi" data-f="spct0"></span></span></div>
-    <div class="tile main"><span class="lab">During the campaign</span><span class="val blue cu" data-v="k.during_pct" data-f="spct1"></span><span class="ci"><span data-v="k.during_pct_lo" data-f="spct0"></span> to <span data-v="k.during_pct_hi" data-f="spct0"></span></span></div>
-    <div class="tile"><span class="lab">After the campaign</span><span class="val cu" data-v="k.after_pct" data-f="spct1"></span><span class="ci"><span data-v="k.after_pct_lo" data-f="spct0"></span> to <span data-v="k.after_pct_hi" data-f="spct0"></span></span></div>
+    <div class="tile"><span class="lab">Check window: before any coupon (should be zero)</span><span class="val cu" data-v="k.holdout_pct" data-f="spct1"></span><span class="ci"><span data-v="k.holdout_pct_lo" data-f="spct0"></span> to <span data-v="k.holdout_pct_hi" data-f="spct0"></span></span></div>
+    <div class="tile"><span class="lab">During the campaign</span><span class="val cu" data-v="k.during_pct" data-f="spct1"></span><span class="ci"><span data-v="k.during_pct_lo" data-f="spct0"></span> to <span data-v="k.during_pct_hi" data-f="spct0"></span></span></div>
+    <div class="tile main"><span class="lab">Campaign minus check window</span><span class="val blue cu" data-v="k.net_pct" data-f="spct1"></span><span class="ci"><span data-v="k.net_pct_lo" data-f="spct0"></span> to <span data-v="k.net_pct_hi" data-f="spct0"></span></span></div>
   </div>
   <div class="prose">
     <p>Blue is the coupon recipients. Orange is the weighted control group. Grey is the control group before weighting; it is nowhere near the recipients. Click a series in the legend to hide it.</p>
   </div>
   <figure class="chart" id="c-levels"></figure>
   <div class="prose">
-    <p>In the check window the blue and orange lines are tangled together, which says the controls are well chosen. During the campaign, recipients’ weekly spending changes by <b><span data-v="k.during_est" data-f="susd2"></span></b>, which is <b><span data-v="k.during_pct" data-f="spct1"></span></b> of their baseline spending of <span data-v="k.base" data-f="usd1"></span>. Trips and store visits did not rise either.</p>
+    <p>The weighted controls sit at the recipients’ level in the baseline weeks. In the check window, before any coupon is sent, recipients already spend <b><span data-v="k.holdout_est" data-f="susd2"></span></b> a week more than the controls. During the campaign the gap is <b><span data-v="k.during_est" data-f="susd2"></span></b>, which is <span data-v="k.during_pct" data-f="spct1"></span> of their baseline spending of <span data-v="k.base" data-f="usd1"></span>. The part that appears only once the campaign starts is <b><span data-v="k.net_est" data-f="susd2"></span></b> a week. All three confidence intervals include zero. After the campaign the gap is <span data-v="k.after_pct" data-f="spct1"></span> (<span data-v="k.after_pct_lo" data-f="spct0"></span> to <span data-v="k.after_pct_hi" data-f="spct0"></span>). Trips and store visits show the same pattern.</p>
   </div>
   <figure class="chart" id="c-event"></figure>
   <div class="split">
     <div class="prose">
-      <p>Subtracting one line from the other gives the effect in each week. The <b>blue</b> line is the weighted estimate; it hovers around zero throughout. The <b>orange</b> line is the same comparison with no adjustment: it starts sliding during the check window, when nobody had received a coupon yet. That is the footprint of regression to the mean.</p>
+      <p>Subtracting one line from the other gives the effect in each week. The <b>blue</b> line is the weighted estimate; it sits a little above zero in the check window and stays about there once the campaign starts, with no step at week 0. The <b>orange</b> line is the same comparison with no adjustment: it starts sliding during the check window, when nobody had received a coupon yet. That is the footprint of regression to the mean.</p>
     </div>
-    <p class="callout green"><b class="h">The accurate statement</b>No effect was detected, and a lift larger than about <span data-v="k.during_pct_hi" data-f="abspct0"></span> can be ruled out. That is not the same as proving the effect is zero.</p>
+    <p class="callout green"><b class="h">The accurate statement</b>After adjustment, recipients spend about <span data-v="k.during_pct" data-f="abspct0"></span> more than comparable households during the campaign, an estimate whose interval includes zero, and they already spent about <span data-v="k.holdout_pct" data-f="abspct0"></span> more before it. No effect of the campaign was detected. That is not the same as proving the effect is zero.</p>
   </div>
+  <h3>Two sensitivity analyses the team made mandatory</h3>
+  <div class="prose"><p>The main analysis measures a household’s history only from week 17, when every household is on record. Two other choices were fixed in advance as mandatory checks, and they were not chosen by looking at their results.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Specification</th><th class="n">Check window</th><th class="n">During the campaign</th><th class="n">Campaign minus check</th></tr></thead>
+    <tbody>
+      <tr><td>Main: history from week 17, five cohorts</td><td class="n"><span data-v="k.holdout_pct" data-f="spct1"></span></td><td class="n"><span data-v="k.during_pct" data-f="spct1"></span> [<span data-v="k.during_pct_lo" data-f="spct0"></span>, <span data-v="k.during_pct_hi" data-f="spct0"></span>]</td><td class="n"><span data-v="k.net_pct" data-f="spct1"></span> [<span data-v="k.net_pct_lo" data-f="spct0"></span>, <span data-v="k.net_pct_hi" data-f="spct0"></span>]</td></tr>
+      <tr><td>History from week 1 (the original baseline)</td><td class="n"><span data-v="k.stk_holdout_pct" data-f="spct1"></span></td><td class="n"><span data-v="k.stk_during_pct" data-f="spct1"></span> [<span data-v="k.stk_during_pct_lo" data-f="spct0"></span>, <span data-v="k.stk_during_pct_hi" data-f="spct0"></span>]</td><td class="n"><span data-v="k.stk_net_pct" data-f="spct1"></span> [<span data-v="k.stk_net_pct_lo" data-f="spct0"></span>, <span data-v="k.stk_net_pct_hi" data-f="spct0"></span>]</td></tr>
+      <tr><td>The three later cohorts only (<span data-v="k.later_n" data-f="int"></span> recipients)</td><td class="n"><span data-v="k.later_holdout_pct" data-f="spct1"></span></td><td class="n"><span data-v="k.later_during_pct" data-f="spct1"></span> [<span data-v="k.later_during_pct_lo" data-f="spct0"></span>, <span data-v="k.later_during_pct_hi" data-f="spct0"></span>]</td><td class="n"><span data-v="k.later_net_pct" data-f="spct1"></span> [<span data-v="k.later_net_pct_lo" data-f="spct0"></span>, <span data-v="k.later_net_pct_hi" data-f="spct0"></span>]</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Percent of each specification’s baseline weekly spending, with 95% confidence intervals. The size of the gap before the campaign depends on how much early history the adjustment uses. In all three, the campaign-window estimate is about the same as the check-window estimate.</p>
 </section>
 
 <section class="panel" id="s-toolkit">
-  <div class="hd"><p class="kicker">A second opinion</p><h2><span class="n">8</span><span><span data-v="k.toolkit_n" data-f="int"></span> estimators, one test, the same answer</span></h2></div>
+  <div class="hd"><p class="kicker">A second opinion</p><h2><span class="n">8</span><span><span data-v="k.toolkit_n" data-f="int"></span> estimators, one test: the same gap before the campaign as during it</span></h2></div>
   <div class="prose">
     <p>We repeated the estimate with the standard toolkit of causal inference: regression with covariates, four ways of using propensity scores, the meta-learners, double machine learning, a doubly robust learner and a causal forest. Each method is judged by the same <b>placebo test</b>: we run it on spending in the 8 weeks <i>before</i> the campaign, when nobody had a coupon. The true effect there is zero, so whatever a method reports is its own bias.</p>
   </div>
@@ -579,16 +590,16 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   </div>
   <figure class="chart" id="c-toolkit"></figure>
   <div class="grid3">
-    <div class="tile main"><span class="val blue"><span data-v="k.toolkit_clean_n" data-f="int"></span> of <span data-v="k.toolkit_n" data-f="int"></span></span><span class="lab">Methods with a clean placebo</span><span class="sub">Within $1 of zero in the 8 weeks before the campaign</span></div>
-    <div class="tile"><span class="val"><span data-v="k.toolkit_clean_min" data-f="susd1"></span> to <span data-v="k.toolkit_clean_max" data-f="susd1"></span></span><span class="lab">Their campaign effect, per week</span><span class="sub"><span data-v="k.toolkit_clean_min_pct" data-f="spct1"></span> to <span data-v="k.toolkit_clean_max_pct" data-f="spct1"></span> of baseline spending</span></div>
+    <div class="tile main"><span class="val blue"><span data-v="k.toolkit_diff_min" data-f="susd1"></span> to <span data-v="k.toolkit_diff_max" data-f="susd1"></span></span><span class="lab">Campaign minus placebo, per week</span><span class="sub">The range across all <span data-v="k.toolkit_n" data-f="int"></span> methods</span></div>
+    <div class="tile"><span class="val"><span data-v="k.toolkit_clean_n" data-f="int"></span> of <span data-v="k.toolkit_n" data-f="int"></span></span><span class="lab">Methods with a placebo within $1 of zero</span><span class="sub">Almost every method reports a gap before any coupon was sent</span></div>
     <div class="tile"><span class="val" data-v="k.iptw_placebo" data-f="susd0"></span><span class="lab">Propensity weighting’s placebo</span><span class="sub">Too little overlap: a few households carry most of the weight</span></div>
   </div>
-  <p class="small">Whatever bias a method shows on the placebo, it shows much the same bias during the campaign, so the difference between the two stays close to zero. Before any adjustment, the same comparison gives <span data-v="k.toolkit_raw" data-f="susd0"></span> a week, on the placebo and on the campaign alike.</p>
+  <p class="small">The methods disagree about the size of the gap between recipients and controls, but each one reports much the same gap on the placebo as during the campaign, so the difference between the two stays close to zero. Read without the placebo, most of these estimates would look like a lift. Before any adjustment, the same comparison gives <span data-v="k.toolkit_raw" data-f="susd0"></span> a week, on the placebo and on the campaign alike.</p>
 </section>
 
 <section class="panel" id="s-robust">
-  <div class="hd"><p class="kicker">Does it hold up</p><h2><span class="n">9</span>Different methods, samples and controls give the same answer</h2></div>
-  <div class="prose"><p>We re-estimated the effect during the campaign in several other ways. Each one is close to zero, and each confidence interval includes zero. Hover over a dot for the interval and sample size.</p></div>
+  <div class="hd"><p class="kicker">Does it hold up</p><h2><span class="n">9</span>Other estimators, samples and controls show the same pattern</h2></div>
+  <div class="prose"><p>We re-estimated the comparison in several other ways. The hollow dot is the check-window estimate, the filled dot the estimate during the campaign. The level of the gap depends on the specification; in every one of them the two dots sit close together. Hover over a dot for the interval and sample size.</p></div>
   <figure class="chart" id="c-robust"></figure>
 </section>
 
@@ -666,7 +677,7 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   <div class="hd"><p class="kicker">Who responds</p><h2><span class="n">14</span>No type of household shows a clear response</h2></div>
   <div class="prose"><p>Perhaps the average hides a group that does respond. A causal forest estimates an effect for every recipient household; here those are averaged by how often the household shopped before the campaign.</p></div>
   <figure class="chart" id="c-cate"></figure>
-  <p class="small">The estimates rise slightly with shopping frequency, but every interval includes zero and they all overlap. There is no group for which the campaign visibly pays off.</p>
+  <p class="small">The estimates differ a little from group to group, but every interval includes zero and they all overlap. There is no group for which the campaign visibly pays off.</p>
 </section>
 
 <div class="part"><span>Part 5</span><b>What next</b></div>
@@ -718,12 +729,13 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   <div class="apx">
     <details><summary>Sample</summary><p>The first 16 weeks of the data are a ramp-up during which households enter the record gradually. Outcomes use weeks 17–101 only. The main analysis keeps the <span data-v="k.n_sample" data-f="int"></span> households that already appear by week 16.</p></details>
     <details><summary>Treated and controls</summary><p>The treated are five cohorts of households receiving a large campaign for the first time, <span data-v="k.n_treated" data-f="int"></span> households in total. The controls for each cohort are the households that have not received any campaign by week 12 after that cohort’s campaign starts.</p></details>
-    <details><summary>Weighting</summary><p>Entropy balancing gives the controls weights so that they match the treated on mean weekly spending, mean weekly trips and the share of weeks with a visit in four pre-campaign periods (12 measures). Before weighting, the mean absolute standardized difference between the groups is <span data-v="k.smd_raw" data-f="num2"></span>; after weighting, the largest is <span data-v="k.smd_adj" data-f="num2"></span>.</p></details>
+    <details><summary>Weighting</summary><p>Entropy balancing gives the controls weights so that they match the treated on mean weekly spending, mean weekly trips and the share of weeks with a visit in each pre-campaign period the data cover, from week 17 on: one period for the first cohort, three for the second and four for the other three. Before weighting, the mean absolute standardized difference between the groups is <span data-v="k.smd_raw" data-f="num2"></span>; after weighting, the largest is <span data-v="k.smd_adj" data-f="num2"></span>.</p></details>
     <details><summary>Estimator</summary><p>The main estimator is doubly robust: entropy balancing followed by a regression of the change in spending on the pre-campaign measures, fitted on the controls. Used on their own, regression adjustment gives <span data-v="k.ra_during_pct" data-f="spct1"></span> and entropy balancing <span data-v="k.eb_during_pct" data-f="spct1"></span>.</p></details>
     <details><summary>Confidence intervals</summary><p>Household-level bootstrap with 1,000 replications, redoing the weighting and regression each time.</p></details>
-    <details><summary>Limitations</summary><p>This is not a randomized experiment. The conclusion rests on one assumption: households with the same pre-campaign purchase records would have followed the same path afterwards without coupons. The check window supports it but cannot prove it. Comparable controls are scarce (an effective sample size of a few hundred after weighting), so the confidence interval for total spending is about ±10%. Only the 12 weeks after a first campaign are estimated, and the data comes from a single retailer.</p></details>
-    <details><summary>Other checks</summary><p>Dividing the campaign’s effect by the <span data-v="k.iv_first_stage" data-f="pct0"></span> of first-time recipients who redeem gives the effect per redeeming household (an instrumental-variable reading): <span data-v="k.iv_late" data-f="susd1"></span> a week, with an interval from <span data-v="k.iv_lo" data-f="susd0"></span> to <span data-v="k.iv_hi" data-f="susd0"></span>, too wide to say anything. About <span data-v="k.attr_share" data-f="pct0"></span> of recipients’ store visits during a campaign can be attributed to it, at most <span data-v="k.attr_hi" data-f="pct0"></span>. A Bayesian network learned from the data keeps arrows from shopping habits to the coupon and to spending, and none from the coupon to spending.</p></details>
-    <details><summary>A caveat on the check window</summary><p>Spending in the 8 weeks just before a campaign still helps predict who receives it, even after the twelve measures. The leftover bias is small and pushes estimates up, so it cannot be hiding a positive effect; adjusting on every week before the campaign gives <span data-v="k.nocheck_pct" data-f="spct1"></span>.</p></details>
+    <details><summary>Limitations</summary><p>This is not a randomized experiment. The conclusion rests on one assumption: households with the same pre-campaign purchase records would have followed the same path afterwards without coupons. The check window tests it, and it leaves a gap: recipients are already <span data-v="k.holdout_pct" data-f="spct1"></span> (<span data-v="k.holdout_pct_lo" data-f="spct0"></span> to <span data-v="k.holdout_pct_hi" data-f="spct0"></span>) above their controls before any coupon is sent. That interval includes zero, but the estimate is nearly as large as the one for the campaign, so the campaign-window estimate has to be read against it. Comparable controls are scarce, above all for the three later cohorts, so the confidence intervals are several percent of baseline spending wide in either direction. Only the 12 weeks after a first campaign are estimated, and the data comes from a single retailer.</p></details>
+    <details><summary>Other checks</summary><p>Dividing the campaign’s effect by the <span data-v="k.iv_first_stage" data-f="pct0"></span> of first-time recipients who redeem gives the effect per redeeming household (an instrumental-variable reading): <span data-v="k.iv_late" data-f="susd1"></span> a week, with an interval from <span data-v="k.iv_lo" data-f="susd0"></span> to <span data-v="k.iv_hi" data-f="susd0"></span>. That number inherits the gap that was there before the campaign, multiplied about nine times, so it says nothing new. Taking the campaign estimate at face value, about <span data-v="k.attr_share" data-f="pct0"></span> of recipients’ store visits during a campaign could be attributed to it, at most <span data-v="k.attr_hi" data-f="pct0"></span>. A Bayesian network learned from the data keeps arrows from shopping habits to the coupon and to spending, and none from the coupon to spending.</p></details>
+    <details><summary>A caveat on the check window</summary><p>Spending in the 8 weeks just before a campaign still helps predict who receives it, even after the adjustment. The leftover bias pushes estimates up, so it cannot be hiding a positive effect. It is what the check-window estimate measures. Adjusting on every week before the campaign, check window included, gives <span data-v="k.nocheck_pct" data-f="spct1"></span> (<span data-v="k.nocheck_lo" data-f="spct0"></span> to <span data-v="k.nocheck_hi" data-f="spct0"></span>) during the campaign.</p></details>
+    <details><summary>How much history to adjust for</summary><p>The first 16 weeks of the data are a ramp-up, so a household’s history before week 17 partly records when it entered the data, not how much it shopped. The main specification therefore measures history from week 17 on and never counts a week before a household’s first recorded purchase as zero spending. The project’s original baseline used history from week 1; it is kept as a mandatory sensitivity analysis, together with an estimate on the three later cohorts alone, where both versions have the same four periods of history. The specification was fixed before looking at campaign-period estimates.</p></details>
     <details><summary>Reproducing it</summary><p>The whole analysis is in <span class="num">coupon_causal_analysis.ipynb</span>, commented step by step and runnable end to end from the raw data. Every number on this page comes from the <span class="num">outputs/results.json</span> file it writes.</p></details>
   </div>
 </section>
@@ -986,10 +998,11 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
         if (narrow) T(svg, ml, y - 14, r.name, { class: 'dl' }); else T(svg, ml - 14, y + 4, r.name, { 'text-anchor': 'end', class: 'dl' });
         var lo = Math.max(o.x[0], r.lo), hi = Math.min(o.x[1], r.hi);
         S('line', { x1: X(lo), x2: X(hi), y1: y, y2: y, stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round', class: 'mk-ci', style: '--i:' + i }, svg);
+        if (r.chk != null) S('circle', { cx: X(Math.max(o.x[0], Math.min(o.x[1], r.chk))), cy: y, r: 5, fill: 'var(--surface)', stroke: COL[2], 'stroke-width': 2, class: 'mk-dot', style: '--i:' + i }, svg);
         var dot = S('circle', { cx: X(r.est), cy: y, r: 5.5, fill: col, stroke: 'var(--surface)', 'stroke-width': 2, tabindex: 0, class: 'mk-dot', style: '--i:' + i }, svg);
         var txt = f1(r.est);
         if (!narrow) T(svg, w - mr + 14, y + 4, txt + '  [' + f0(r.lo) + ', ' + f0(r.hi) + ']', { class: 'val mk-val', style: '--i:' + i });
-        var on = function () { showTip(X(r.est), y - 4, '<span>' + r.name + '</span><br><b>' + txt + '</b> <span style="opacity:.7">[' + f0(r.lo) + ', ' + f0(r.hi) + ']</span><br><span style="opacity:.7">' + F.int(r.n) + ' treated households</span>'); };
+        var on = function () { showTip(X(r.est), y - 4, '<span>' + r.name + '</span><br><b>' + txt + '</b> <span style="opacity:.7">[' + f0(r.lo) + ', ' + f0(r.hi) + ']</span>' + (r.chk != null ? '<br>Check window <b>' + f1(r.chk) + '</b>' : '') + '<br><span style="opacity:.7">' + F.int(r.n) + ' treated households</span>'); };
         dot.addEventListener('mouseenter', on); dot.addEventListener('focus', on); dot.addEventListener('mouseleave', hideTip); dot.addEventListener('blur', hideTip);
       });
     };
@@ -1051,9 +1064,15 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
       o.rows.forEach(function (r, i) {
         var y = t0 + i * rh + (narrow ? 32 : rh / 2), g = S('g', { 'data-cls': r.cls }, svg);
         if (narrow) T(g, ml, y - 13, r.name, { class: 'dl' }); else T(g, ml - 14, y + 4, r.name, { 'text-anchor': 'end', class: 'dl' });
-        if (r.lo != null) S('line', { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: COL[1], 'stroke-width': 1.6, opacity: 0.5, 'stroke-linecap': 'round', class: 'mk-ci', style: '--i:' + i }, g);
-        S('circle', { cx: X(r.placebo), cy: y, r: 5.5, fill: 'var(--surface)', stroke: COL[2], 'stroke-width': 2, class: 'mk-dot', style: '--i:' + i }, g);
-        S('circle', { cx: X(r.campaign), cy: y, r: 5.5, fill: COL[1], stroke: 'var(--surface)', 'stroke-width': 1.5, class: 'mk-dot', style: '--i:' + (i + 3) }, g);
+        if (Math.max(Math.abs(r.placebo), Math.abs(r.campaign)) > o.x[1]) {          /* off the scale: an arrow at the edge and the numbers in words */
+          var left = r.campaign < 0, ex = left ? X(o.x[0]) + 4 : X(o.x[1]) - 4;
+          S('path', { d: left ? 'M' + (ex + 10) + ',' + (y - 6) + ' L' + ex + ',' + y + ' L' + (ex + 10) + ',' + (y + 6) + ' z' : 'M' + (ex - 10) + ',' + (y - 6) + ' L' + ex + ',' + y + ' L' + (ex - 10) + ',' + (y + 6) + ' z', fill: COL[1], class: 'mk-dot', style: '--i:' + i }, g);
+          T(g, left ? ex + 18 : ex - 18, y + 4, 'off the scale: placebo ' + sign(r.placebo) + '$' + Math.abs(r.placebo).toFixed(0) + ', campaign ' + sign(r.campaign) + '$' + Math.abs(r.campaign).toFixed(0), { 'text-anchor': left ? 'start' : 'end' });
+        } else {
+          if (r.lo != null) S('line', { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: COL[1], 'stroke-width': 1.6, opacity: 0.5, 'stroke-linecap': 'round', class: 'mk-ci', style: '--i:' + i }, g);
+          S('circle', { cx: X(r.placebo), cy: y, r: 5.5, fill: 'var(--surface)', stroke: COL[2], 'stroke-width': 2, class: 'mk-dot', style: '--i:' + i }, g);
+          S('circle', { cx: X(r.campaign), cy: y, r: 5.5, fill: COL[1], stroke: 'var(--surface)', 'stroke-width': 1.5, class: 'mk-dot', style: '--i:' + (i + 3) }, g);
+        }
         var hit = S('rect', { x: ml, y: y - rh / 2 + 2, width: w - ml - mr, height: rh - 4, class: 'hit', tabindex: 0 }, g);
         var on = function () { showTip(X(r.campaign), y - 6, '<span>' + r.name + '</span><br>Campaign <b>' + fmt(r.campaign) + '</b>' + (r.lo != null ? ' <span style="opacity:.7">[' + fmt(r.lo) + ', ' + fmt(r.hi) + ']</span>' : '') + '<br>Placebo <b>' + fmt(r.placebo) + '</b>'); };
         hit.addEventListener('mouseenter', on); hit.addEventListener('focus', on); hit.addEventListener('mouseleave', hideTip); hit.addEventListener('blur', hideTip);
@@ -1165,11 +1184,11 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
 
   /* ---------- 6. design timeline ---------- */
   var TL = [
-    { k: 'build', t: 'Used to build the controls', w: 'week −9 and earlier', role: 'Weighting', d: 'Purchase records from this period set the control weights: spending, trips and share of weeks with a visit, in four periods. The retailer’s selection window falls in here.' },
+    { k: 'build', t: 'Used to build the controls', w: 'week −9 and earlier', role: 'Weighting', d: 'Purchase records from this period set the control weights: spending, trips and share of weeks with a visit, in up to four 8-week periods starting in week 17. The retailer’s selection window falls in here.' },
     { k: 'base', t: 'Baseline', w: 'weeks −16 to −9', role: 'Reference level', d: 'Every later change is measured against average spending in these 8 weeks, so fixed differences between households drop out.' },
-    { k: 'check', cls: 'check', t: 'Check window', w: 'weeks −8 to −1', role: 'Placebo test', d: 'Deliberately left out of the weighting. Nobody has a coupon yet, so the two groups should move together here. They do: ' + F.spct1(K.holdout_pct) + ', with an interval from ' + F.spct0(K.holdout_pct_lo) + ' to ' + F.spct0(K.holdout_pct_hi) + '.' },
-    { k: 'camp', cls: 'camp', t: 'Campaign', w: 'weeks 0 to 6', role: 'The effect', d: 'Coupons are valid. The estimated change in weekly spending is ' + F.spct1(K.during_pct) + ', with an interval from ' + F.spct0(K.during_pct_lo) + ' to ' + F.spct0(K.during_pct_hi) + '.' },
-    { k: 'after', t: 'Afterwards', w: 'weeks 7 to 12', role: 'Persistence', d: 'Does spending stay up, or fall back? The estimate is ' + F.spct1(K.after_pct) + ', with an interval from ' + F.spct0(K.after_pct_lo) + ' to ' + F.spct0(K.after_pct_hi) + '.' }
+    { k: 'check', cls: 'check', t: 'Check window', w: 'weeks −8 to −1', role: 'Placebo test', d: 'Deliberately left out of the weighting. Nobody has a coupon yet, so the two groups should move together here, and any gap is leftover selection. Recipients are already ' + F.spct1(K.holdout_pct) + ' above the controls, with an interval from ' + F.spct0(K.holdout_pct_lo) + ' to ' + F.spct0(K.holdout_pct_hi) + '.' },
+    { k: 'camp', cls: 'camp', t: 'Campaign', w: 'weeks 0 to 6', role: 'The effect', d: 'Coupons are valid. The gap in weekly spending is ' + F.spct1(K.during_pct) + ', with an interval from ' + F.spct0(K.during_pct_lo) + ' to ' + F.spct0(K.during_pct_hi) + '. Minus the gap already there in the check window: ' + F.spct1(K.net_pct) + ', from ' + F.spct0(K.net_pct_lo) + ' to ' + F.spct0(K.net_pct_hi) + '.' },
+    { k: 'after', t: 'Afterwards', w: 'weeks 7 to 12', role: 'Persistence', d: 'What happens once the coupons expire? The estimate is ' + F.spct1(K.after_pct) + ', with an interval from ' + F.spct0(K.after_pct_lo) + ' to ' + F.spct0(K.after_pct_hi) + '.' }
   ];
   var tl = document.getElementById('tl'), tld = document.getElementById('tldetail');
   tl.innerHTML = '';
@@ -1190,7 +1209,7 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   /* ---------- 7. two lines and event study ---------- */
   var lv = C.levels, REG = [{ x0: -8.5, x1: -0.5, label: 'check window', short: 'check' }, { x0: -0.5, x1: 6.5, label: 'campaign', blue: 1 }];
   lineChart('c-levels', {
-    title: 'After weighting, controls and recipients move together before and after the campaign',
+    title: 'After weighting, the controls sit at the recipients’ level; no clear lift when the campaign starts',
     sub: 'Weekly spending per household ($). Five cohorts of first-time recipients, ' + F.int(K.n_treated) + ' households, aligned on the week their campaign starts.',
     legend: [{ c: 1, key: 'tr', name: 'Coupon recipients' }, { c: 2, key: 'bal', name: 'Controls (weighted)' }, { c: 'n', key: 'raw', name: 'Controls (unweighted)' }],
     xs: lv.ks, y: [0, 60], yfmt: usd0, vfmt: usd1, xlabel: 'Weeks relative to campaign start', xtip: wk, regions: REG, rightPad: 140,
@@ -1200,7 +1219,7 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
 
   var ev = C.event, sd = function (v) { return sign(v) + '$' + Math.abs(v).toFixed(1); };
   lineChart('c-event', {
-    title: 'The weighted effect hovers around zero; the unadjusted one slides before the campaign',
+    title: 'Weighted: slightly above zero before and during the campaign. Unadjusted: sliding',
     sub: 'Effect on weekly spending ($). The band is the 95% confidence interval of the weighted estimate.',
     legend: [{ c: 1, key: 'dr', name: 'Weighted (main estimate)' }, { c: 2, key: 'did', name: 'Unadjusted comparison of changes' }],
     xs: ev.ks, y: [-18, 18], zero: true, yfmt: function (v) { return sign(v) + '$' + Math.abs(v); }, vfmt: sd,
@@ -1212,8 +1231,8 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
   /* ---------- 8. the course toolkit, filterable by placebo size ---------- */
   var tk = C.toolkit.map(function (r) { var a = Math.abs(r.placebo); return Object.assign({ cls: a < 1 ? 'clean' : (a <= 2 ? 'mid' : 'far') }, r); });
   var tkO = {
-    title: 'Every method with a clean placebo puts the campaign effect near zero',
-    sub: 'Estimated effect on weekly spending ($) for households that received a campaign. Blue lines are 95% confidence intervals where the method provides one. The shaded band is within $1 of zero.',
+    title: 'Each method reports about the same gap before the campaign as during it',
+    sub: 'Estimated effect on weekly spending ($) for households that received a campaign. Blue lines are 95% confidence intervals where the method provides one. The shaded band is within $1 of zero. Estimates beyond the scale are written out.',
     legend: [{ c: 1, name: 'Campaign: spending in weeks 0 to 6', sq: 1 }, { c: 2, name: 'Placebo: the 8 weeks before, when the true effect is zero', sq: 1 }],
     rows: tk, x: [-12, 12], band: 1, xlabel: 'Dollars per week', filter: 'all',
     table: { head: ['Method', 'Placebo', 'Campaign', '95% interval'], rows: tk.map(function (r) { return [r.name, F.susd1(r.placebo), F.susd1(r.campaign), r.lo == null ? '—' : '[' + F.susd1(r.lo) + ', ' + F.susd1(r.hi) + ']']; }) }
@@ -1233,10 +1252,11 @@ footer { max-width: 1280px; margin: 0 auto; padding-block: 0 48px; padding-left:
 
   /* ---------- 9. robustness ---------- */
   forest('c-robust', {
-    title: 'The effect on weekly spending during the campaign is close to zero under every approach',
-    sub: 'Dot: estimate. Line: 95% confidence interval. Units: percent of baseline spending. Blue is the main specification.',
+    title: 'Check-window and campaign estimates under other estimators, samples and controls',
+    sub: 'Filled dot: estimate during the campaign, with its 95% confidence interval. Hollow dot: estimate in the check window, where the true effect is zero. Units: percent of baseline spending. Blue is the main specification. A row without a hollow dot uses the check window in its adjustment.',
+    legend: [{ c: 1, name: 'Campaign: weeks 0 to 6', sq: 1 }, { c: 2, name: 'Check window: the 8 weeks before', sq: 1 }],
     rows: C.robust, x: [-20, 20], xlabel: 'Percent of baseline weekly spending',
-    table: { head: ['Approach', 'Treated households', 'Effect', '95% confidence interval'], rows: C.robust.map(function (r) { return [r.name, F.int(r.n), F.spct1(r.est), '[' + F.spct0(r.lo) + ', ' + F.spct0(r.hi) + ']']; }) }
+    table: { head: ['Approach', 'Treated households', 'Check window', 'During the campaign', '95% confidence interval'], rows: C.robust.map(function (r) { return [r.name, F.int(r.n), r.chk == null ? '—' : F.spct1(r.chk), F.spct1(r.est), '[' + F.spct0(r.lo) + ', ' + F.spct0(r.hi) + ']']; }) }
   });
 
   /* ---------- 10. waffle, funnel, who redeems ---------- */

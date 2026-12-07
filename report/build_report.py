@@ -30,6 +30,8 @@ het = {r["key"]: r for r in R["heterogeneity"]}
 sel8 = next(r for r in R["selection"]["table"] if r["campaign"] == 8)
 power = R["power"]["table"]
 n_1pct = next(r for r in power if r["lift"] == "1%")["households_per_group"]
+net = main["net"]["dr"]["during"]                      # campaign-window estimate minus check-window estimate
+sens = {r["key"]: r for r in main["sensitivity"]}      # primary specification and the two mandatory sensitivity analyses
 
 K = dict(
     n_all=R["meta"]["n_households_all"], n_sample=R["meta"]["n_households_sample"], n_campaigns=R["meta"]["n_campaigns"],
@@ -44,6 +46,9 @@ K = dict(
     mr_camp=R["mean_reversion"]["campaign"], mr_drop=R["mean_reversion"]["drop_pct"],
     base=base, n_treated=main["n_treated"],
     during_est=win["dr"]["during"]["est"], during_lo=win["dr"]["during"]["lo"], during_hi=win["dr"]["during"]["hi"],
+    holdout_est=win["dr"]["holdout"]["est"], after_est=win["dr"]["after"]["est"],
+    net_est=net["est"], net_lo=net["lo"], net_hi=net["hi"],
+    net_pct=pct(net["est"]), net_pct_lo=pct(net["lo"]), net_pct_hi=pct(net["hi"]),
     during_pct=pct(win["dr"]["during"]["est"]), during_pct_lo=pct(win["dr"]["during"]["lo"]), during_pct_hi=pct(win["dr"]["during"]["hi"]),
     holdout_pct=pct(win["dr"]["holdout"]["est"]), holdout_pct_lo=pct(win["dr"]["holdout"]["lo"]), holdout_pct_hi=pct(win["dr"]["holdout"]["hi"]),
     after_pct=pct(win["dr"]["after"]["est"]), after_pct_lo=pct(win["dr"]["after"]["lo"]), after_pct_hi=pct(win["dr"]["after"]["hi"]),
@@ -86,10 +91,34 @@ K.update(
     nocheck_pct=nocheck["during"], nocheck_lo=nocheck["during_lo"], nocheck_hi=nocheck["during_hi"],
 )
 
+for key in ("stk", "later"):                           # the two mandatory sensitivity analyses, in % of their own baseline
+    r = sens[key]
+    K.update({f"{key}_n": r["treated"], f"{key}_ess": r["control_ess"], f"{key}_base": r["baseline_weekly_spend"],
+              f"{key}_holdout_pct": r["holdout_pct"], f"{key}_holdout_pct_lo": r["holdout_lo_pct"], f"{key}_holdout_pct_hi": r["holdout_hi_pct"],
+              f"{key}_during_pct": r["during_pct"], f"{key}_during_pct_lo": r["during_lo_pct"], f"{key}_during_pct_hi": r["during_hi_pct"],
+              f"{key}_net_pct": r["net_pct"], f"{key}_net_pct_lo": r["net_lo_pct"], f"{key}_net_pct_hi": r["net_hi_pct"]})
+K.update(ess_total=sens["primary"]["control_ess"], ancova_placebo=R["ols_view"]["ancova_placebo"],
+         frequent_holdout=het["frequent"]["holdout"], frequent_during=het["frequent"]["during"])
+
+# The template states a few things in words. Stop the build if the numbers no longer support them.
+claims = {
+    "the campaign-minus-check interval includes zero (main specification)": net["lo"] <= 0 <= net["hi"],
+    "the campaign-minus-check interval includes zero (original history)": sens["stk"]["net_lo"] <= 0 <= sens["stk"]["net_hi"],
+    "the campaign-minus-check interval includes zero (later cohorts)": sens["later"]["net_lo"] <= 0 <= sens["later"]["net_hi"],
+    "recipients are above their controls in the check window": win["dr"]["holdout"]["est"] > 0,
+    "the check-window and campaign intervals include zero": all(win["dr"][k]["lo"] <= 0 <= win["dr"][k]["hi"] for k in ("holdout", "during")),
+    "every causal-forest tier interval includes zero": all(r["lo"] <= 0 <= r["hi"] for r in R["cate"]["table"]),
+    "fewer than half of the methods have a placebo within $1": len(tk["clean"]) < len(adjusted) / 2,
+}
+broken = [k for k, ok in claims.items() if not ok]
+if broken:
+    sys.exit(f"The template's wording no longer matches the results: {broken}")
+
 c8 = R["selection"]["campaign8"]
 weeks8 = sorted(int(k) for k in c8["p_by_active_weeks"])
-robust = [dict(name=r["check"], n=r["treated"], est=r["during"], lo=r["during_lo"], hi=r["during_hi"])
-          for r in R["robustness"]["table"] if r["during_hi"] - r["during_lo"] < 60]
+robust = [dict(name=r["check"], n=r["treated"], est=r["during"], lo=r["during_lo"], hi=r["during_hi"],
+               chk=r["holdout"] if r["placebo_valid"] else None)          # no check-window estimate if that window is adjusted for
+          for r in R["robustness"]["table"] if r["during_hi"] < 25 and r["during_lo"] > -22]   # the same rows as the notebook's chart
 ev = main["event"]
 
 CHARTS = dict(

@@ -2,9 +2,17 @@
 
 **Status (2026-12-06).** The study-design part of `coupon_causal_analysis.ipynb` (the research-question cell, Sections 3A, 4.5, 4.6 and 6A) has been revised and executed.
 
-> **Not rerun:** Sections 7–15, Appendices A–C and `outputs/results.json` still contain **original-baseline results** (`STK` features via `prepare()`), produced before this revision. They have not been rerun with the approved primary specification. Until they are, read their numbers as the `STK` sensitivity analysis. The new design numbers are in `outputs/tables/design_*.csv`.
+> **Rerun (2026-12-06, main estimation):** Sections 7–15, Appendices A–C, `outputs/results.json` and the web report now use the approved primary specification (`clean_history`, all five cohorts) through `estimate(design_setups("clean_history"), ...)`. `STK` and the cohorts 60 / 73 / 85 subset are reported next to it as the two mandatory sensitivity analyses (notebook Section 7.5, `outputs/tables/main_sensitivity.csv`).
+>
+> | Doubly robust, % of baseline weekly spending | Check window | During the campaign | Campaign minus check |
+> |---|---|---|---|
+> | Primary: `clean_history`, five cohorts | +4.6% [−1.4%, +10.9%] | +6.4% [−1.3%, +15.1%] | +1.8% [−5.2%, +9.1%] |
+> | `STK`, five cohorts | +2.7% [−4.5%, +11.7%] | +1.3% [−7.6%, +11.3%] | −1.5% [−9.4%, +7.8%] |
+> | `clean_history`, cohorts 60 / 73 / 85 | +3.2% [−7.8%, +14.2%] | +3.4% [−10.7%, +18.5%] | +0.3% [−12.8%, +13.2%] |
+>
+> Intervals are household-level bootstrap intervals (1,000 draws). The Section 8 pooled models use cohort-interacted features (`adjustment_matrix`): each cohort's own measures, standardized within the cohort, zero on other cohorts' rows. No unavailable history is zero-filled.
 
-No existing estimator or interface has changed. Nothing is committed, and the PowerPoint is unchanged.
+The estimators of Section 6 are unchanged. The earlier 30-slide deck still carries original-baseline numbers.
 
 ## 1. Design
 
@@ -157,7 +165,7 @@ In `clean_history`, the week-33 cohort's only block (weeks 17–24) is the same 
 - **Also:**
   - Cluster by household.
   - Report ESS.
-  - The text in Section 6 still says "difference-in-differences"; reword it to the course framing in `AGENTS.md`.
+  - Done: the text in Section 6 now uses the course framing in `AGENTS.md` (comparison of changes from baseline after backdoor adjustment).
 
 **Teammate 4: robustness, placebo, limitations, conclusions.**
 - Compute check-window placebo estimates with household-clustered CIs for `clean_history`, `STK`, `never_controls` and `clean_history_elig18`.
@@ -196,6 +204,5 @@ Tables: `design_assignment_prediction.csv`, `design_population_audit.csv`, `desi
 - This handoff.
 
 **Still open**
-- Rerunning Sections 7–15 under the approved specification.
-- Formal placebo CIs.
+- Done: Sections 7–15 rerun under the approved specification, with formal check-window (placebo) confidence intervals for every specification in Section 12.
 - Updating the summary text and the PowerPoint after team approval.

@@ -48,7 +48,7 @@ The file names are lower case, directly in `data/raw/` with no subfolder. The ex
 
 ## 2. Reproduce the results
 
-Run the whole notebook from the project root (about 8 to 10 minutes, mostly bootstrap and machine-learning estimators):
+Run the whole notebook from the project root (about 10 to 12 minutes, mostly bootstrap and machine-learning estimators):
 
 ```bash
 <venv-python> -c "import nbformat; from nbclient import NotebookClient; p='coupon_causal_analysis.ipynb'; nb=nbformat.read(p, as_version=4); NotebookClient(nb, timeout=3600, kernel_name='python3', resources={'metadata': {'path': '.'}}).execute(); nbformat.write(nb, p)"
@@ -70,7 +70,9 @@ This writes `deliverables/report.html`. If Google Chrome is installed at its def
 - Change the analysis in the notebook, rerun it, then rebuild the report. Never edit numbers by hand in `deliverables/report.html` or in the slides; edit `report/template.html` and rebuild.
 - Never commit anything under `data/`. Before committing, `git status` must show no CSV files from `data/raw/`.
 - Keep the course framing: the main estimator is described as backdoor adjustment on pre-campaign shopping history with a placebo (check) window, not as difference-in-differences, because the course does not cover difference-in-differences.
-- Keep the honest caveats in place: the effect is not distinguishable from zero, the check window still predicts treatment slightly, and the simple one-window causal graph is rejected by the data.
+- Keep the study design the team approved (`STUDY_DESIGN_HANDOFF.md`): the primary specification is `clean_history` (history from week 17 on, cohort-specific features, no zero-filling of weeks the data do not cover); `STK` (history from week 1) and the cohorts 60 / 73 / 85 subset are mandatory sensitivity analyses. Do not choose between specifications by comparing their campaign-period estimates.
+- Report every campaign-window estimate next to its check-window (placebo) estimate and their difference. Under the primary specification recipients are already a few percent above their controls before any coupon is sent, so a campaign-window number quoted alone overstates the effect.
+- Keep the honest caveats in place: the effect is not distinguishable from zero, the check window still predicts treatment and shows a gap of its own, and the simple one-window causal graph is rejected by the data.
 
 ## 4. Repository map
 
