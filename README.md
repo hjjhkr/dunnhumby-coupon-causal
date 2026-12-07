@@ -46,7 +46,7 @@ The data is observational: the retailer sent coupons to its most frequent shoppe
 | 12 | Robustness | 5 |
 | 13 | Sample size, blocking, ANCOVA and a holdout design for a randomized test | 2, 3 |
 | 14 | Instrumental variable (LATE) and attribution | 6, 8 |
-| 15 | Conclusions and a map from course topics to notebook sections | |
+| 15 | Conclusions, a summary of how the result was validated, limitations, our go-to methods and a map from course topics to notebook sections | |
 | Appendix A | Bayesian network learned by hill climbing with BIC | 9 |
 | Appendix B | Two campaigns over time and the g-formula | 7 |
 | Appendix C | Measurement error in the pre-campaign measures (one-factor reliabilities) | 8 |
