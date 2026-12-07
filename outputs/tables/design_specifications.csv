@@ -1,0 +1,5 @@
+spec,rows,treated,controls,distinct_households,blocks_33,blocks_47,blocks_60,blocks_73,blocks_85
+STK,7159,1033,6126,2194,3,4,4,4,4
+clean_history,7159,1033,6126,2194,1,3,4,4,4
+recent_history,7159,1033,6126,2194,2,4,4,4,4
+never_controls,5193,1033,4160,1865,1,3,4,4,4

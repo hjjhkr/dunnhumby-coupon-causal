@@ -1,0 +1,6 @@
+cohort,campaign,treated,controls,controls_never,controls_future_treated,treated_extra_wk0_6,treated_extra_wk7_12_only,treated_extra_any_wk0_12,extra_types_wk0_12,treated_last_seen_before_wk12,controls_last_seen_before_wk12,controls_last_seen_before_wk0
+33,26,332,1862,832,1030,22,28,50,"TypeB 46, TypeC 11",0,18,10
+47,30,113,1522,832,690,17,19,36,"TypeB 45, TypeC 3",0,26,18
+60,8,420,1051,832,219,36,92,128,TypeB 147,1,48,26
+73,13,82,859,832,27,6,53,59,"TypeA 58, TypeB 8, TypeC 7",1,89,51
+85,18,86,832,832,0,9,5,14,"TypeB 14, TypeC 4",12,269,89
