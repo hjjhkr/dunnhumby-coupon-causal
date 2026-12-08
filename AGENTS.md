@@ -67,7 +67,7 @@ This writes `deliverables/report.html`. If Google Chrome is installed at its def
 ## 3. Rules for changes
 
 - Write everything in English: notebook text, code comments, chart labels, report, slides, README and commit messages.
-- Change the analysis in the notebook, rerun it, then rebuild the report. Never edit numbers by hand in `deliverables/report.html` or in the slides; edit `report/template.html` and rebuild.
+- Change the analysis in the notebook, rerun it, then rebuild the report. Never edit numbers by hand in `deliverables/report.html` or in the slides; edit `report/template.html` or `deliverables/slides_v2/slides_content.py` and rebuild.
 - Never commit anything under `data/`. Before committing, `git status` must show no CSV files from `data/raw/`.
 - Keep the course framing: the main estimator is described as backdoor adjustment on pre-campaign shopping history with a placebo (check) window, not as difference-in-differences, because the course does not cover difference-in-differences.
 - Keep the study design the team approved (`STUDY_DESIGN_HANDOFF.md`): the primary specification is `clean_history` (history from week 17 on, cohort-specific features, no zero-filling of weeks the data do not cover); `STK` (history from week 1) and the cohorts 60 / 73 / 85 subset are mandatory sensitivity analyses. Do not choose between specifications by comparing their campaign-period estimates.
@@ -85,6 +85,7 @@ This writes `deliverables/report.html`. If Google Chrome is installed at its def
 | `report/template.html`, `report/build_report.py` | Web report template and build script |
 | `report/fonts.css`, `report/make_fonts.py` | Embedded fonts for the standalone report |
 | `deliverables/report.html` | The built web report (single self-contained file) |
-| `deliverables/slides/` | Source of the 30-slide deck (one HTML file per slide, `deck.json` gives the order) |
-| `deliverables/*.pptx`, `deliverables/*slides.html` | The deck exported as PowerPoint and as a single HTML page of slide images |
+| `deliverables/slides_v2/` | Source of the current 12-minute deck: `build_deck.py` and `slides_content.py`. `<venv-python> deliverables/slides_v2/build_deck.py --export` rebuilds the PowerPoint and, with PowerPoint installed, the HTML page of slide pictures. Every number comes from `outputs/results.json` |
+| `deliverables/Do Coupons Create Sales - 12-minute deck.*` | The current deck as editable PowerPoint and as a single HTML page of slide pictures |
+| `deliverables/slides/`, `deliverables/Do Coupons Create Sales - slides.*` | The earlier 30-slide deck. Its numbers are from the original baseline; do not quote them |
 | `TEAM_PLAN.md` | How the four team members split the remaining work |
