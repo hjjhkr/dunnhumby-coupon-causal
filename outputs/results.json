@@ -1912,6 +1912,164 @@
    "lr": 32.46003436163073,
    "p": 1.2166909865584775e-08,
    "coef": 0.3235471552880162
+  },
+  "check_scales": [
+   {
+    "version": "history raw, check-window spending log (the test above)",
+    "lr": 49.60442677069523,
+    "p": 1.8808882948714854e-12,
+    "coef": 0.35560410173023443
+   },
+   {
+    "version": "history raw, check-window spending raw",
+    "lr": 3.113702682546773,
+    "p": 0.07763628047681438,
+    "coef": 0.11389685212934607
+   },
+   {
+    "version": "history log, check-window spending log",
+    "lr": 5.929012934777347,
+    "p": 0.014893581926517236,
+    "coef": 0.12495957832614857
+   },
+   {
+    "version": "history raw and log, check-window spending log",
+    "lr": 10.49290123718356,
+    "p": 0.0011983405609235017,
+    "coef": 0.17706842910830864
+   }
+  ],
+  "check_scales_by_cohort": {
+   "33": [
+    {
+     "version": "history raw, check-window spending log (the test above)",
+     "lr": 21.114434478598014,
+     "p": 4.326568079803239e-06,
+     "coef": 0.34959314992661084
+    },
+    {
+     "version": "history raw, check-window spending raw",
+     "lr": 3.451342530999227,
+     "p": 0.0632004152502014,
+     "coef": 0.17999759751256372
+    },
+    {
+     "version": "history log, check-window spending log",
+     "lr": 4.294383011819491,
+     "p": 0.03823846813479802,
+     "coef": 0.1605986073427173
+    },
+    {
+     "version": "history raw and log, check-window spending log",
+     "lr": 6.916321622966052,
+     "p": 0.008541248995044602,
+     "coef": 0.20862611957175195
+    }
+   ],
+   "47": [
+    {
+     "version": "history raw, check-window spending log (the test above)",
+     "lr": 7.818514890429697,
+     "p": 0.005171367303439824,
+     "coef": 0.33836804364778517
+    },
+    {
+     "version": "history raw, check-window spending raw",
+     "lr": 2.500098709044778,
+     "p": 0.11383916267927291,
+     "coef": 0.2503070233785442
+    },
+    {
+     "version": "history log, check-window spending log",
+     "lr": 1.2370290868357188,
+     "p": 0.26604439038197364,
+     "coef": 0.13715423871239169
+    },
+    {
+     "version": "history raw and log, check-window spending log",
+     "lr": 1.5039830389790723,
+     "p": 0.22005952197026196,
+     "coef": 0.1593284872940566
+    }
+   ],
+   "60": [
+    {
+     "version": "history raw, check-window spending log (the test above)",
+     "lr": 16.66007841240173,
+     "p": 4.471211277549276e-05,
+     "coef": 0.4133619687876335
+    },
+    {
+     "version": "history raw, check-window spending raw",
+     "lr": 0.0030385077091068524,
+     "p": 0.9560407430584211,
+     "coef": -0.008307349094859383
+    },
+    {
+     "version": "history log, check-window spending log",
+     "lr": 1.1178682411240288,
+     "p": 0.2903779402103195,
+     "coef": 0.11296350231124469
+    },
+    {
+     "version": "history raw and log, check-window spending log",
+     "lr": 2.4745382393664386,
+     "p": 0.11570341897855663,
+     "coef": 0.18420245584799458
+    }
+   ],
+   "73": [
+    {
+     "version": "history raw, check-window spending log (the test above)",
+     "lr": 11.603941571741927,
+     "p": 0.0006581218968484333,
+     "coef": 0.7061330039269428
+    },
+    {
+     "version": "history raw, check-window spending raw",
+     "lr": 0.03587034046302051,
+     "p": 0.8497835027588297,
+     "coef": -0.03973501775428104
+    },
+    {
+     "version": "history log, check-window spending log",
+     "lr": 4.264052592093378,
+     "p": 0.03892695037170148,
+     "coef": 0.40144528769485127
+    },
+    {
+     "version": "history raw and log, check-window spending log",
+     "lr": 4.330131345933893,
+     "p": 0.037443356343740936,
+     "coef": 0.4889072945548143
+    }
+   ],
+   "85": [
+    {
+     "version": "history raw, check-window spending log (the test above)",
+     "lr": 0.07669903855685334,
+     "p": 0.7818216376044437,
+     "coef": -0.05158808815142773
+    },
+    {
+     "version": "history raw, check-window spending raw",
+     "lr": 1.6091435150616462,
+     "p": 0.20461223927931704,
+     "coef": -0.3380588345084214
+    },
+    {
+     "version": "history log, check-window spending log",
+     "lr": 2.9498300765226872,
+     "p": 0.08588658816420675,
+     "coef": -0.3153975779757801
+    },
+    {
+     "version": "history raw and log, check-window spending log",
+     "lr": 1.61228690572662,
+     "p": 0.20417063138030814,
+     "coef": -0.2622659180847649
+    }
+   ]
   }
  },
  "balance": {
@@ -2247,6 +2405,36 @@
     "measure": "active_b3",
     "smd_raw": 0.8977977215530446,
     "smd_adjusted": 0.003835591711061334
+   }
+  ],
+  "smd_adj_log_max": {
+   "33": 0.16151391525807324,
+   "47": 0.22230438161069221,
+   "60": 0.2249455108212499,
+   "73": 0.2276069012891824,
+   "85": 0.2784300361890996
+  },
+  "scale_check": [
+   {
+    "balanced_on": "raw features (primary specification)",
+    "check_pct": 4.577584142845413,
+    "campaign_pct": 6.397737438547746,
+    "difference_pct": 1.8201532957023334,
+    "control_ess": 1853.0953884892824
+   },
+   {
+    "balanced_on": "log(1 + x) features",
+    "check_pct": 2.646252014106081,
+    "campaign_pct": 4.865013297232222,
+    "difference_pct": 2.2187612831261414,
+    "control_ess": 1853.7453777454523
+   },
+   {
+    "balanced_on": "raw and log(1 + x) features",
+    "check_pct": 6.454643323169571,
+    "campaign_pct": 7.154994528376852,
+    "difference_pct": 0.7003512052072821,
+    "control_ess": 1780.1160644397985
    }
   ]
  },
@@ -3206,7 +3394,11 @@
   "p_interaction": 5.863095382803638e-17,
   "df_interaction": 48,
   "n_covariates": 48,
-  "base": 46.2572894482091
+  "base": 46.2572894482091,
+  "wald_interaction_clustered": 90.43781746999115,
+  "p_wald_interaction_clustered": 0.00020560874170743587,
+  "f_interaction_placebo": 3.220995208858401,
+  "p_interaction_placebo": 5.935705517371881e-13
  },
  "propensity": {
   "median_treated": 0.347688031503836,
@@ -3299,35 +3491,35 @@
  },
  "dowhy": {
   "estimates": {
-   "DoWhy: linear regression": 2.8360471287026137,
+   "DoWhy: linear regression": 2.8360471287026776,
    "DoWhy: PS stratification": -1.6068794199941205,
    "DoWhy: PS matching": -2.199171622182272,
-   "DoWhy: PS weighting": -6.426749998492447
+   "DoWhy: PS weighting": -6.4267499984925465
   },
   "placebo": {
-   "DoWhy: linear regression": 1.792969409062998,
+   "DoWhy: linear regression": 1.7929694090630477,
    "DoWhy: PS stratification": -1.5024140586181718,
    "DoWhy: PS matching": -2.506502904162634,
-   "DoWhy: PS weighting": -7.529097490237213
+   "DoWhy: PS weighting": -7.529097490237362
   },
   "refutations": [
    {
     "refuter": "Placebo treatment (shuffle who was treated)",
-    "original_estimate": 2.8360471287026137,
-    "new_estimate": -0.16987558759741384,
-    "p_value": 0.4075278091694359
+    "original_estimate": 2.8360471287026776,
+    "new_estimate": -0.16987558759740956,
+    "p_value": 0.40752780916943887
    },
    {
     "refuter": "Add a random common cause",
-    "original_estimate": 2.8360471287026137,
-    "new_estimate": 2.8353682957726636,
-    "p_value": 0.47120697896074315
+    "original_estimate": 2.8360471287026776,
+    "new_estimate": 2.835368295772686,
+    "p_value": 0.47120697895896024
    },
    {
     "refuter": "Re-estimate on random 80% subsets",
-    "original_estimate": 2.8360471287026137,
-    "new_estimate": 2.9762669371145978,
-    "p_value": 0.3994523241001485
+    "original_estimate": 2.8360471287026776,
+    "new_estimate": 2.9762669371145862,
+    "p_value": 0.3994523241002028
    }
   ]
  },
@@ -3554,13 +3746,13 @@
     "placebo": 0.25347526630424105,
     "placebo_lo": null,
     "placebo_hi": null,
-    "campaign": 0.04374649254983156,
-    "lo": -12.0064117341673,
-    "hi": 12.093904719266957,
+    "campaign": 0.043746492549832,
+    "lo": -12.006411734167298,
+    "hi": 12.093904719266959,
     "ci": "EconML (rows treated as independent)",
-    "campaign_pct": 0.09457210543823867,
+    "campaign_pct": 0.09457210543823961,
     "placebo_pct": 0.5479682647381203,
-    "campaign_minus_placebo": -0.2097287737544095,
+    "campaign_minus_placebo": -0.20972877375440907,
     "placebo_size": "within $1"
    },
    {
@@ -3600,7 +3792,7 @@
    "Doubly robust learner",
    "Balancing weights + regression (Section 7)"
   ],
-  "clean_min": 0.04374649254983156,
+  "clean_min": 0.043746492549832,
   "clean_max": 0.591915426345805,
   "diff_min": -0.4735782764113452,
   "diff_max": 1.6749028304992706,
@@ -4171,37 +4363,45 @@
     "cate": 1.5345607056227843,
     "lo": -8.326407172781877,
     "hi": 11.395528584027444,
-    "cate_pct": 7.456208235830842
+    "placebo": 2.4557809785186153,
+    "cate_pct": 7.456208235830842,
+    "cate_minus_placebo": -0.921220272895831
    },
    {
     "tier": "25-50%",
     "households": 258,
     "baseline_trips_per_week": 1.0169573643410852,
     "baseline_spend": 35.70187015503876,
-    "cate": -0.3601858350316511,
+    "cate": -0.3601858350316513,
     "lo": -11.220189020546465,
     "hi": 10.499817350483163,
-    "cate_pct": -1.008871057643507
+    "placebo": 0.41599138033867217,
+    "cate_pct": -1.0088710576435076,
+    "cate_minus_placebo": -0.7761772153703235
    },
    {
     "tier": "50-75%",
     "households": 258,
     "baseline_trips_per_week": 1.6080426356589148,
     "baseline_spend": 47.04328972868217,
-    "cate": -1.7454985482957117,
+    "cate": -1.7454985482957124,
     "lo": -14.73515039237179,
     "hi": 11.244153295780363,
-    "cate_pct": -3.710409196216322
+    "placebo": -1.0197864692103527,
+    "cate_pct": -3.710409196216324,
+    "cate_minus_placebo": -0.7257120790853597
    },
    {
     "tier": "Most frequent 25%",
     "households": 258,
     "baseline_trips_per_week": 3.552325581395349,
     "baseline_spend": 81.80253875968992,
-    "cate": 0.7403312982408324,
+    "cate": 0.7403312982408329,
     "lo": -13.298962219142382,
     "hi": 14.779624815624043,
-    "cate_pct": 0.9050223984070868
+    "placebo": -0.8466208930819634,
+    "cate_pct": 0.9050223984070872,
+    "cate_minus_placebo": 1.5869521913227964
    }
   ],
   "sd_of_household_effects": 6.770068424066371,

@@ -11,5 +11,6 @@ pgmpy
 ipykernel
 nbformat
 nbclient
+nbconvert          # exports the notebook to HTML for submission
 python-pptx        # builds the 12-minute deck: python deliverables/slides_v2/build_deck.py
 kagglehub          # downloads the raw data: python scripts/get_data.py

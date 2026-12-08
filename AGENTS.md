@@ -62,7 +62,15 @@ Then rebuild the web report:
 <venv-python> report/build_report.py
 ```
 
-This writes `deliverables/report.html`. If Google Chrome is installed at its default Windows path, the script also pre-renders every number and chart into that file, so it shows its content even where scripts are blocked (for example a chat app's file preview). Without Chrome the file still works in a browser.
+Then export the notebook itself to HTML. The course submission is the slides plus this file:
+
+```bash
+<venv-python> -m nbconvert --to html coupon_causal_analysis.ipynb --output-dir deliverables
+```
+
+This writes `deliverables/coupon_causal_analysis.html` with every output and figure embedded. Export only after a full top-to-bottom run, so that the execution counts run from 1 without gaps. Formulas in that file are rendered by MathJax from a CDN, so they need a network connection; everything else reads offline.
+
+`report/build_report.py` writes `deliverables/report.html`. If Google Chrome is installed at its default Windows path, the script also pre-renders every number and chart into that file, so it shows its content even where scripts are blocked (for example a chat app's file preview). Without Chrome the file still works in a browser.
 
 ## 3. Rules for changes
 
@@ -85,6 +93,7 @@ This writes `deliverables/report.html`. If Google Chrome is installed at its def
 | `report/template.html`, `report/build_report.py` | Web report template and build script |
 | `report/fonts.css`, `report/make_fonts.py` | Embedded fonts for the standalone report |
 | `deliverables/report.html` | The built web report (single self-contained file) |
+| `deliverables/coupon_causal_analysis.html` | The notebook exported to HTML with all outputs: the file submitted with the slides |
 | `deliverables/slides_v2/` | Source of the current 12-minute deck: `build_deck.py` and `slides_content.py`. `<venv-python> deliverables/slides_v2/build_deck.py --export` rebuilds the PowerPoint and, with PowerPoint installed, the HTML page of slide pictures. Every number comes from `outputs/results.json` |
 | `deliverables/Do Coupons Create Sales - 12-minute deck.*` | The current deck as editable PowerPoint and as a single HTML page of slide pictures |
 | `deliverables/slides/`, `deliverables/Do Coupons Create Sales - slides.*` | The earlier 30-slide deck. Its numbers are from the original baseline; do not quote them |
