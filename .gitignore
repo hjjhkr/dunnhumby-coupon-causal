@@ -12,3 +12,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# slide pictures exported for checking; the HTML deck embeds them
+deliverables/slides_v2/png/
